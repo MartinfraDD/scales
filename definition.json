@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "scales",
   "name": "Scales",
   "press": "page",
@@ -10,9 +10,60 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"]
+        "labels": [
+          {
+            "id": "c",
+            "label": "C"
+          },
+          {
+            "id": "cSharp",
+            "label": "C sharp"
+          },
+          {
+            "id": "d",
+            "label": "D"
+          },
+          {
+            "id": "dSharp",
+            "label": "D sharp"
+          },
+          {
+            "id": "e",
+            "label": "E"
+          },
+          {
+            "id": "f",
+            "label": "F"
+          },
+          {
+            "id": "fSharp",
+            "label": "F sharp"
+          },
+          {
+            "id": "g",
+            "label": "G"
+          },
+          {
+            "id": "gSharp",
+            "label": "G sharp"
+          },
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "aSharp",
+            "label": "A sharp"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "scale",
@@ -20,9 +71,60 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["maj", "min", "dor", "phr", "lyd", "mix", "loc", "hmin", "mmin", "pent", "mpent", "blues"]
+        "labels": [
+          {
+            "id": "maj",
+            "label": "maj"
+          },
+          {
+            "id": "min",
+            "label": "min"
+          },
+          {
+            "id": "dor",
+            "label": "dor"
+          },
+          {
+            "id": "phr",
+            "label": "phr"
+          },
+          {
+            "id": "lyd",
+            "label": "lyd"
+          },
+          {
+            "id": "mix",
+            "label": "mix"
+          },
+          {
+            "id": "loc",
+            "label": "loc"
+          },
+          {
+            "id": "hmin",
+            "label": "hmin"
+          },
+          {
+            "id": "mmin",
+            "label": "mmin"
+          },
+          {
+            "id": "pent",
+            "label": "pent"
+          },
+          {
+            "id": "mpent",
+            "label": "mpent"
+          },
+          {
+            "id": "blues",
+            "label": "blues"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 1,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "fit",
@@ -30,9 +132,32 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["near", "down", "up", "mute", "white"]
+        "labels": [
+          {
+            "id": "near",
+            "label": "near"
+          },
+          {
+            "id": "down",
+            "label": "down"
+          },
+          {
+            "id": "up",
+            "label": "up"
+          },
+          {
+            "id": "mute",
+            "label": "mute"
+          },
+          {
+            "id": "white",
+            "label": "white"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "chord",
@@ -40,9 +165,28 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["off", "3rd", "triad", "7th"]
+        "labels": [
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "choice1",
+            "label": "3rd"
+          },
+          {
+            "id": "triad",
+            "label": "triad"
+          },
+          {
+            "id": "choice3",
+            "label": "7th"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "arp",
@@ -50,9 +194,52 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["off", "4th", "4th T", "8th", "8th T", "16th", "16th T", "32nd", "32nd T", "64th"]
+        "labels": [
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "choice1",
+            "label": "4th"
+          },
+          {
+            "id": "choice2",
+            "label": "4th T"
+          },
+          {
+            "id": "choice3",
+            "label": "8th"
+          },
+          {
+            "id": "choice4",
+            "label": "8th T"
+          },
+          {
+            "id": "choice5",
+            "label": "16th"
+          },
+          {
+            "id": "choice6",
+            "label": "16th T"
+          },
+          {
+            "id": "choice7",
+            "label": "32nd"
+          },
+          {
+            "id": "choice8",
+            "label": "32nd T"
+          },
+          {
+            "id": "choice9",
+            "label": "64th"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "dir",
@@ -60,9 +247,36 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["up", "down", "up down", "up down repeat", "random", "order"]
+        "labels": [
+          {
+            "id": "up",
+            "label": "up"
+          },
+          {
+            "id": "down",
+            "label": "down"
+          },
+          {
+            "id": "upDown",
+            "label": "up down"
+          },
+          {
+            "id": "upDownRepeat",
+            "label": "up down repeat"
+          },
+          {
+            "id": "random",
+            "label": "random"
+          },
+          {
+            "id": "order",
+            "label": "order"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 5,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "len",
@@ -70,9 +284,24 @@
       "default": 0.5,
       "mapping": {
         "kind": "enum",
-        "labels": ["staccato", "normal", "legato"]
+        "labels": [
+          {
+            "id": "staccato",
+            "label": "staccato"
+          },
+          {
+            "id": "normal",
+            "label": "normal"
+          },
+          {
+            "id": "legato",
+            "label": "legato"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "range",
@@ -80,11 +309,139 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["1 oct", "2 oct", "3 oct", "4 oct"]
+        "labels": [
+          {
+            "id": "choice0",
+            "label": "1 oct"
+          },
+          {
+            "id": "choice1",
+            "label": "2 oct"
+          },
+          {
+            "id": "choice2",
+            "label": "3 oct"
+          },
+          {
+            "id": "choice3",
+            "label": "4 oct"
+          }
+        ]
       },
-      "display": "enum"
+      "slot": 7,
+      "unit": "none",
+      "caption": "enumLabel"
     }
   ],
   "presets": {},
-  "resources": {}
+  "resources": {},
+  "savedOrder": {
+    "parameters": [
+      [
+        "key",
+        false,
+        [
+          "c",
+          "cSharp",
+          "d",
+          "dSharp",
+          "e",
+          "f",
+          "fSharp",
+          "g",
+          "gSharp",
+          "a",
+          "aSharp",
+          "b"
+        ]
+      ],
+      [
+        "scale",
+        false,
+        [
+          "maj",
+          "min",
+          "dor",
+          "phr",
+          "lyd",
+          "mix",
+          "loc",
+          "hmin",
+          "mmin",
+          "pent",
+          "mpent",
+          "blues"
+        ]
+      ],
+      [
+        "fit",
+        false,
+        [
+          "near",
+          "down",
+          "up",
+          "mute",
+          "white"
+        ]
+      ],
+      [
+        "chord",
+        false,
+        [
+          "off",
+          "choice1",
+          "triad",
+          "choice3"
+        ]
+      ],
+      [
+        "arp",
+        false,
+        [
+          "off",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9"
+        ]
+      ],
+      [
+        "dir",
+        false,
+        [
+          "up",
+          "down",
+          "upDown",
+          "upDownRepeat",
+          "random",
+          "order"
+        ]
+      ],
+      [
+        "len",
+        false,
+        [
+          "staccato",
+          "normal",
+          "legato"
+        ]
+      ],
+      [
+        "range",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3"
+        ]
+      ]
+    ],
+    "shift": []
+  }
 }

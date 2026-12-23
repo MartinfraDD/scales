@@ -84,7 +84,7 @@ struct Stage : Rig {
     }
     void drain() {
         for (u32 i = 0; i < 8 && pending(); ++i) {
-            require(change.mode == Replace);
+            require(change.mode == opxy::player::UpdateMode::Replace);
             store(change.root, change.plan, true);
         }
     }
@@ -286,7 +286,7 @@ void released_pitches_sound_again_for_roots_still_holding_them() {
     require(!r.pending());
     require(!r.off(C4));
     require(r.pending());
-    require(r.change.root == Cs4 && r.change.mode == Replace);
+    require(r.change.root == Cs4 && r.change.mode == opxy::player::UpdateMode::Replace);
     plays(r.change.plan, {C4}, 80);
     require(!r.pending());
     require(!r.off(Cs4));
