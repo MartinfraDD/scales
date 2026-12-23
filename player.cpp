@@ -1,4 +1,5 @@
-#include <opxy/player.hpp>
+#include <opxy_generated/scales/parameters.hpp>
+#include <opxy/player/Player.hpp>
 
 // Scales keeps a track in one key. A note already in the scale plays as it is.
 // A note outside it moves to a scale note, stays silent, or, with the white
@@ -122,14 +123,14 @@ u32 choice(i32 value, u32 count) {
 
 Settings settings(const Controls& controls) {
     Settings s;
-    s.key = choice(controls.value[0], kPitchClasses);
-    s.scale = &kScales[choice(controls.value[1], kScaleCount)];
-    s.fit = static_cast<Fit>(choice(controls.value[2], kFitCount));
-    s.chord = static_cast<Chord>(choice(controls.value[3], kChordCount));
-    s.rate = choice(controls.value[4], kRateCount);
-    s.direction = static_cast<Direction>(choice(controls.value[5], kDirectionCount));
-    s.length = static_cast<Length>(choice(controls.value[6], kLengthCount));
-    s.range = 1 + choice(controls.value[7], kOctaves);
+    s.key = choice(controls.value[static_cast<unsigned>(params::Id::Key)], kPitchClasses);
+    s.scale = &kScales[choice(controls.value[static_cast<unsigned>(params::Id::Scale)], kScaleCount)];
+    s.fit = static_cast<Fit>(choice(controls.value[static_cast<unsigned>(params::Id::Fit)], kFitCount));
+    s.chord = static_cast<Chord>(choice(controls.value[static_cast<unsigned>(params::Id::Chord)], kChordCount));
+    s.rate = choice(controls.value[static_cast<unsigned>(params::Id::Arp)], kRateCount);
+    s.direction = static_cast<Direction>(choice(controls.value[static_cast<unsigned>(params::Id::Dir)], kDirectionCount));
+    s.length = static_cast<Length>(choice(controls.value[static_cast<unsigned>(params::Id::Len)], kLengthCount));
+    s.range = 1 + choice(controls.value[static_cast<unsigned>(params::Id::Range)], kOctaves);
     s.lowest = controls.lowest_key;
     return s;
 }
@@ -505,7 +506,7 @@ bool update(State& state, const Controls& controls, Update& change) {
     // Updates that follow no press or release belong to a player step.
     const bool step = !state.calls && !state.input;
     state.input = 0;
-    change.mode = opxy::player::Replace;
+    change.mode = opxy::player::UpdateMode::Replace;
     const bool more = (step && advance(state, settings(controls), change)) || pending(state, change);
     state.calls = more && state.calls + 1u < kDrain ? static_cast<u8>(state.calls + 1) : 0;
     return more;
